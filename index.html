@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una carta para ti ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle, #252020, #080808 75%);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 25px 12px;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+h1 {
+    color: #d4af37;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.envelope {
+    width: 260px;
+    height: 170px;
+    background: #8b0000;
+    margin: 30px auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 0 25px #b8860b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.5s;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 90px solid #b22222;
+    transform-origin: top;
+    transition: transform 1s;
+    z-index: 2;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.heart {
+    color: gold;
+    font-size: 40px;
+    z-index: 3;
+}
+
+.instruction {
+    color: #d4af37;
+    font-size: 16px;
+}
+
+.letter {
+    display: none;
+    background: #f5e6c8;
+    color: #35251b;
+    padding: 30px;
+    border-radius: 5px;
+    text-align: left;
+    line-height: 1.8;
+    box-shadow: 0 0 25px #b8860b;
+    animation: aparecer 1.5s;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #8b0000;
+}
+
+.question {
+    display: none;
+    margin-top: 30px;
+    animation: aparecer 1s;
+}
+
+.question h2 {
+    color: #d4af37;
+}
+
+button {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 17px;
+    margin: 12px;
+    transition: transform 0.3s;
+}
+
+#yes {
+    background: #8b0000;
+    color: white;
+}
+
+#no {
+    background: #444;
+    color: white;
+}
+
+.final {
+    display: none;
+    color: #d4af37;
+    font-size: 27px;
+    animation: aparecer 2s;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Una pequeña sorpresa para ti ❤️</h1>
+
+    <div class="envelope" id="envelope" onclick="abrirCarta()">
+        <span class="heart">♥</span>
+    </div>
+
+    <p class="instruction" id="instruction">
+        Toca el sobre para abrir tu carta
+    </p>
+
+    <div class="letter" id="letter">
+        <h2>Para ti ❤️</h2>
+
+        <p id="textoCarta"></p>
+
+        <p style="text-align:center;">
+            Con cariño ❤️
+        </p>
+    </div>
+
+    <div class="question" id="question">
+        <h2>¿Me perdonas? ❤️</h2>
+
+        <button id="yes" onclick="aceptar()">
+            SÍ ❤️
+        </button>
+
+        <button id="no" onclick="rechazar()">
+            NO
+        </button>
+    </div>
+
+    <div class="final" id="final">
+        <h2>¡Te amo! ❤️</h2>
+        <p>Gracias por tomarte el tiempo de leer mi carta.</p>
+    </div>
+
+</div>
+
+<script>
+
+// ✨ AQUÍ PUEDES EDITAR TU CARTA ✨
+
+const miCarta = `
+HOLA, ARLETE ❤️
+
+No sé muy bien cómo empezar esta carta, pero quería hacer algo diferente para poder expresarte todo lo que llevo dentro.
+
+Hice esta página web para pedirte disculpas por todo lo que pasó, por las mentiras, por mis errores y por todas las cosas que te hice sentir. Sé que hubo cosas que estuvieron mal y no quiero buscar excusas ni justificarme, simplemente quiero reconocerlo y pedirte perdón de corazón.
+
+Después de tanto tiempo, volví a programar, y esta vez quise hacerlo por ti, porque siento que mereces una disculpa y quería encontrar una manera diferente de demostrártelo.
+
+Si de verdad este es el final, quiero darte las gracias por todo. Gracias por haber sido parte de mi vida, por los momentos que compartimos, por las sonrisas y por cada recuerdo que me llevo. No voy a negar que me gustaría que las cosas fueran diferentes.
+
+Sinceramente, espero que puedas disculparme. No quiero que pienses que hago esto solamente para que vuelvas, sino porque de verdad me arrepiento de las cosas que pasaron y de haberte hecho sentir mal.
+
+Me gustaría que no fuera el final, que algún día podamos volver a hablar y que las cosas puedan estar bien entre nosotros. Quisiera que volvieras, no te voy a mentir, pero también entiendo que tienes tus sentimientos y tus razones.
+
+No sé qué más poner, porque hay cosas que a veces cuesta expresar con palabras, pero quería que supieras que esta página la hice pensando en ti y que cada parte tiene un poquito de lo que quería decirte.
+
+Escribo esto un domingo, después de todo lo que pasó, esperando de corazón que algún día puedas leerlo y entender que mi disculpa es sincera.
+
+PERDÓN POR TODO, ARLETE. ❤️
+
+Espero que algún día puedas perdonarme.
+
+Con cariño,
+
+E.A.R.F.
+«A veces no encontramos las palabras correctas, pero hoy quise intentarlo de una manera diferente».
+si lo escribi yo tengo otro archivo
+`;
+
+// NO NECESITAS MODIFICAR LO DEMÁS
+
+document.getElementById("textoCarta").textContent = miCarta;
+
+function abrirCarta() {
+
+    const sobre = document.getElementById("envelope");
+
+    sobre.classList.add("open");
+
+    document.getElementById("instruction").style.display = "none";
+
+    setTimeout(() => {
+
+        sobre.style.display = "none";
+
+        document.getElementById("letter").style.display = "block";
+
+        document.getElementById("question").style.display = "block";
+
+    }, 800);
+
+}
+
+let crecimiento = 1;
+
+function rechazar() {
+
+    crecimiento += 0.15;
+
+    document.getElementById("yes").style.transform =
+        `scale(${crecimiento})`;
+
+}
+
+function aceptar() {
+
+    document.getElementById("letter").style.display = "none";
+
+    document.getElementById("question").style.display = "none";
+
+    document.getElementById("final").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
+```
